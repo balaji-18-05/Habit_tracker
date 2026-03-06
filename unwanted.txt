@@ -1,0 +1,27 @@
+const mark_as_done = (id, flag) => {
+    if (flag) {
+      const tasktomove = tasks.find(t => t.id === id)
+      if (!tasktomove) return donetasks;
+      setdonetasks(prevDone => [...prevDone, { ...tasktomove, done: true }]);
+      settasks(prevtasks => prevtasks.filter(t => t.id !== id));
+    } else {
+      const tasktomove = donetasks.find(t => t.id === id);
+      if (!tasktomove) return taskDone;
+      settasks(prevtasks => [...prevtasks, { ...tasktomove, done: false }]);
+      setdonetasks(taskDone => taskDone.filter(t => t.id !== id));
+    }
+  }
+
+
+  const delete_task = (id, where) => {
+    if (where === 1) {
+      return settasks(removetask => removetask.filter(t => t.id != id));
+    } else {
+      return setdonetasks(removetask => (removetask.filter(t => t.id != id)));
+    }
+  }
+
+
+  app.put("/tasks/:id/toggle"
+
+  app.delete("/tasks/:id/delete",

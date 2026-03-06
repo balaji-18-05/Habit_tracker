@@ -1,0 +1,181 @@
+/* ---------- GLOBAL ---------- */
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1c1c1e, #111111);
+  font-family: 'Segoe UI', sans-serif;
+  color: #e5e5e5;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+
+.mainbox {
+  width: 90%;
+  height: 90vh;
+  margin: 40px auto;
+  background: #181818;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+
+.header {
+  height: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.headerbox {
+  width: 92%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerbox h1 {
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.headerbox p {
+  color: #b0b0b0;
+  font-size: 14px;
+}
+
+.settings {
+  display: flex;
+  gap: 15px;
+  cursor: pointer;
+}
+
+/* ---------- CONTENT ---------- */
+
+.contentbox {
+  flex: 1;
+  display: flex;
+}
+
+/* LEFT SIDE */
+
+.tasksmainbox {
+   width: 65%;
+  padding: 40px;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+}
+
+.tasksbox {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+/* RIGHT SIDE */
+
+.rightbox {
+  width: 35%;
+  padding: 30px;
+}
+
+/* ---------- TASK LIST ---------- */
+
+#header {
+ font-size: 22px;
+ height: 15%;
+}
+
+.scrollarea{
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 60px; /* leave space for input box */
+  overflow-y: auto;
+  padding-right: 5px;
+  scrollbar-width: none;
+
+}
+.singletask {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+#tasknameflex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.singletask input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4caf50;
+}
+
+.singletask button {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+}
+
+.singletask button:hover {
+  color: #ff4d4d;
+}
+
+#completed {
+  text-decoration: line-through;
+  color: #777;
+}
+
+/* ---------- INPUT BOX ---------- */
+
+.inputbox {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  background: #181818; /* match container background */
+  border-top: 1px solid #2a2a2a;
+
+}
+
+.inputbox form {
+  display: flex;
+  gap: 10px;
+}
+
+.inputbox input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  background: #222;
+  color: #fff;
+}
+
+.inputbox button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
+}
+
+.inputbox button:hover {
+  opacity: 0.9;
+}
+
