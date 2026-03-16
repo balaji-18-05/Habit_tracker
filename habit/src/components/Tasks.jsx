@@ -52,8 +52,23 @@ export default function Tasks({ user }) {
   }
 
   const toggleTask = async (id) => {
-    const val = await axios.put(`http://localhost:5000/tasks/${id}/toggle`);
-    fetchTasks();
+    setTasks(prev => {
+      const updated = prev.map(task =>
+        task._id === id ? { ...task, done: !task.done } : task
+      );
+
+      return [...updated].sort((a, b) => a.done - b.done);
+    });
+    try {
+      const val = await axios.put(`http://localhost:5000/tasks/${id}/toggle`);
+    } catch (err) {
+      console.log(err);
+      setTasks(prev =>
+        prev.map(task =>
+          task._id === id ? { ...task, done: !task.done } : task
+        )
+      );
+    }
   }
 
 
@@ -61,12 +76,11 @@ export default function Tasks({ user }) {
     const val = await axios.delete(`http://localhost:5000/tasks/${id}/delete`)
     fetchTasks();
   }
-
   return (
     <>
       <div className='tasksbox'>
         <p id="header">
-          {(user === "login") ? "" : user} habits
+          {(user === "login") ? "" : user+"'s"} habits
         </p>
 
         <div className='scrollarea'>

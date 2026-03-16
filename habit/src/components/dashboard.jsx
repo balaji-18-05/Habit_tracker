@@ -18,11 +18,11 @@ export default function Dashboard() {
   const [loginstatus, setloginstatus] = useState(localStorage.getItem("username") || "")
   const navigate = useNavigate();
 
-  
-  const func=()=>{
+
+  const func = () => {
     localStorage.removeItem("username")
     setloginstatus("login")
-     navigate("/login")
+    navigate("/login")
   }
   return (
     <div>
@@ -30,12 +30,12 @@ export default function Dashboard() {
         <div className="header">
           <div className="headerbox">
             <h1>Habitracker</h1>
-            <p>{days[day] + " , " + months[month] +" "+ date }</p>
+            <p>{days[day] + " , " + months[month] + " " + date}</p>
             <div className="settings">
               <p>🔥</p>
               <p>⚙️</p>
               <p>{loginstatus}</p>
-              {(loginstatus!=="")?<p onClick={()=>func()}>logout</p>:<p onClick={()=>navigate("/login")}>login</p>}
+              {(loginstatus !== "") ? <p onClick={() => func()}>logout</p> : <p onClick={() => navigate("/login")}>login</p>}
             </div>
           </div>
         </div>
@@ -53,7 +53,8 @@ export default function Dashboard() {
                   center: 'title',
                   right: 'next'
                 }}
-                height="50vh"
+                height="auto"
+                aspectRatio={1.2}
               />
             </div>
           </div>
